@@ -20,3 +20,33 @@ if($balance >= $amount){
     echo "Insufficient Balance";
 }
 ?>
+$api_key = "2255";
+
+$url =https://play.google.com/store/apps/details?id=com.airtel.agilelabs.retailerapp 
+
+$data = array(
+    "number" => $number,
+    "amount" => $amount,
+    "operator" => $operator,
+    "apikey" => $api_key
+);
+
+$options = array(
+    "http" => array(
+        "header" => "Content-type: application/x-www-form-urlencoded",
+        "method" => "POST",
+        "content" => http_build_query($data)
+    )
+);
+
+$context = stream_context_create($options);
+$result = file_get_contents($url, false, $context);
+
+echo $result;
+Retailer → Enter number → Enter amount → Click recharge  
+        ↓
+API call → Provider server  
+        ↓
+Response (Success / Fail)  
+        ↓
+Save in database
